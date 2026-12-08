@@ -167,13 +167,11 @@ header nav a.active {
 
 /* Common Section Styling */
 
-.categories,
 .recipes {
     padding: 60px 8%;
     text-align: center;
 }
 
-.categories h2,
 .recipes h2,
 .why-us h2,
 .baking-tip h2 {
@@ -334,10 +332,6 @@ footer h2 {
         font-size: 34px;
     }
 
-    .category-container {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
     .recipe-container {
         grid-template-columns: repeat(2, 1fr);
     }
@@ -365,7 +359,7 @@ footer h2 {
         padding: 7px 9px;
     }
 
-    .category-container,
+    
     .recipe-container {
         grid-template-columns: 1fr;
     }
