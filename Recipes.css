@@ -1,3 +1,4 @@
+/* General styling */
 * {
     margin: 0;
     padding: 0;
@@ -5,18 +6,20 @@
 }
 
 body {
-    font-family: "Poppins", sans-serif;
+    font-family: 'Poppins', sans-serif;
     background: #fffaf7;
     color: #58352f;
 }
 
+/* Header and navigation */
 header {
+    width: 100%;
     background: #fffaf5;
     padding: 15px 5%;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    width: 100%;
+    gap: 25px;
 }
 
 .logo {
@@ -24,6 +27,7 @@ header {
     font-size: 25px;
     font-weight: bold;
     color: #713f38;
+    flex-shrink: 0;
 }
 
 .logo span {
@@ -37,88 +41,27 @@ nav {
     display: flex;
     align-items: center;
     justify-content: flex-end;
-    gap: 25px;
+    gap: 10px;
     margin-left: auto;
 }
 
 nav a {
     text-decoration: none;
     color: #563c36;
-    font-size: 13px;
     font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+    padding: 9px 15px;
+    border-radius: 20px;
     white-space: nowrap;
+    transition: background-color 0.3s;
 }
 
 nav a:hover,
 nav a.active {
     background: #f5d8d5;
-    padding: 9px 15px;
-    border-radius: 20px;
 }
 
-@media (max-width: 600px) {
-    header {
-        flex-direction: column;
-        gap: 15px;
-    }
-
-    nav {
-        flex-wrap: wrap;
-        justify-content: center;
-    }
-}
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-body {
-    font-family: Arial, sans-serif;
-    background: #fffaf7;
-    color: #58352f;
-}
-
-header {
-    background: #fffaf5;
-    padding: 15px 5%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-}
-
-.logo {
-    font-family: Georgia, serif;
-    font-size: 25px;
-    font-weight: bold;
-    color: #713f38;
-}
-
-.logo span {
-    display: block;
-    font-family: Arial, sans-serif;
-    font-size: 9px;
-    text-align: center;
-}
-
-nav {
-    display: flex;
-    align-items: center;
-    gap: 20px;
-}
-
-nav a {
-    text-decoration: none;
-    color: #563c36;
-    font-size: 13px;
-    padding: 9px 12px;
-    border-radius: 20px;
-}
-
-
-/* Page Heading */
-
+/* Page heading */
 .page-heading {
     text-align: center;
     padding: 55px 20px;
@@ -126,8 +69,8 @@ nav a {
 }
 
 .page-heading h1 {
-    font-family: Georgia, serif;
-    font-size: 42px;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 4vw, 42px);
     color: #633a32;
     margin-bottom: 12px;
 }
@@ -135,14 +78,22 @@ nav a {
 .page-heading p {
     font-size: 14px;
     color: #79554e;
+    line-height: 1.7;
 }
 
-/* Recipe Cards */
-
+/* Recipes section */
 .recipes {
+    width: 100%;
     max-width: 1100px;
     margin: 55px auto;
     padding: 0 25px;
+}
+
+.recipes h2 {
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+    color: #633a32;
+    margin-bottom: 12px;
 }
 
 .section-description {
@@ -151,20 +102,24 @@ nav a {
     color: #96716a;
     margin-top: -12px;
     margin-bottom: 30px;
+    line-height: 1.7;
 }
 
+/* Flexible recipe grid */
 .recipe-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
     gap: 25px;
 }
 
+/* Recipe cards */
 .recipe-card {
+    min-width: 0;
     background: #fff7f3;
     border: 1px solid #f4e8e2;
     border-radius: 15px;
     overflow: hidden;
-    transition: 0.3s;
+    transition: transform 0.3s, box-shadow 0.3s;
 }
 
 .recipe-card:hover {
@@ -173,6 +128,7 @@ nav a {
 }
 
 .recipe-card img {
+    display: block;
     width: 100%;
     height: 210px;
     object-fit: cover;
@@ -193,7 +149,7 @@ nav a {
 }
 
 .recipe-info h3 {
-    font-family: Georgia, serif;
+    font-family: 'Playfair Display', serif;
     font-size: 20px;
     color: #633a32;
     margin-bottom: 10px;
@@ -209,6 +165,7 @@ nav a {
 .recipe-details {
     display: flex;
     justify-content: space-between;
+    gap: 10px;
     font-size: 11px;
     color: #96716a;
     margin-bottom: 18px;
@@ -222,7 +179,7 @@ nav a {
     padding: 9px 16px;
     border-radius: 20px;
     font-size: 12px;
-    transition: 0.3s;
+    transition: background-color 0.3s;
 }
 
 .recipe-info a:hover {
@@ -230,7 +187,6 @@ nav a {
 }
 
 /* Footer */
-
 footer {
     background: #f9e2df;
     text-align: center;
@@ -238,8 +194,9 @@ footer {
     color: #713f38;
 }
 
+footer h2,
 footer h3 {
-    font-family: Georgia, serif;
+    font-family: 'Playfair Display', serif;
     font-size: 24px;
     margin-bottom: 10px;
 }
@@ -249,48 +206,23 @@ footer p {
     margin-bottom: 8px;
 }
 
-/* Responsive Design */
-
-@media (max-width: 800px) {
-    .category-list {
-        grid-template-columns: repeat(3, 1fr);
-    }
-
-    .recipe-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    header {
-        flex-direction: column;
-        gap: 15px;
-    }
-
-    nav {
-        flex-wrap: wrap;
-        justify-content: center;
-    }
-}
+/* Back button, if used on the page */
 .back-button {
     position: absolute;
     top: 130px;
     left: 40px;
-
     width: 45px;
     height: 45px;
-
     display: flex;
     justify-content: center;
     align-items: center;
-
     background-color: #d9a5a5;
     color: white;
-
     border-radius: 50%;
     text-decoration: none;
     font-size: 25px;
-
-    box-shadow: 0 3px 8px rgba(0,0,0,0.15);
-    transition: 0.3s;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+    transition: background-color 0.3s, transform 0.3s;
 }
 
 .back-button:hover {
@@ -298,16 +230,47 @@ footer p {
     transform: scale(1.1);
 }
 
-@media (max-width: 500px) {
-    .recipe-grid {
-        grid-template-columns: 1fr;
+/* Responsive header and navigation */
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
     }
 
-    .category-list {
-        grid-template-columns: repeat(2, 1fr);
+    nav {
+        justify-content: center;
+        flex-wrap: wrap;
+        margin-left: 0;
+    }
+}
+
+/* Small screens */
+@media (max-width: 480px) {
+    header {
+        padding: 14px 4%;
     }
 
-    .page-heading h1 {
-        font-size: 32px;
+    nav {
+        gap: 4px;
+    }
+
+    nav a {
+        padding: 7px 9px;
+    }
+
+    .recipes {
+        padding: 0 16px;
+    }
+
+    .recipe-card img {
+        height: 200px;
+    }
+
+    .back-button {
+        top: 115px;
+        left: 16px;
+        width: 40px;
+        height: 40px;
+        font-size: 22px;
     }
 }
